@@ -1,0 +1,1 @@
+['Chat', '1.0.0', 'Clear storage', 'Clear cache', 'Space used', 'App size', '31.47 MB', 'User data', '0 byte', 'Cache', '0 byte', 'Total', '31.47 MB']

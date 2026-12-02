@@ -1,0 +1,36 @@
+rn-01: messages drawn at 342 ms (75% contrast), readable at 342 ms (75%), settled 426 ms
+rn-02: messages drawn at 308 ms (66% contrast), readable at 308 ms (66%), settled 417 ms
+rn-03: messages drawn at 309 ms (62% contrast), readable at 309 ms (62%), settled 427 ms
+rn-04: messages drawn at 307 ms (66% contrast), readable at 307 ms (66%), settled 417 ms
+rn-05: messages drawn at 301 ms (62% contrast), readable at 301 ms (62%), settled 419 ms
+rn-06: messages drawn at 326 ms (66% contrast), readable at 326 ms (66%), settled 434 ms
+rn-07: messages drawn at 315 ms (66% contrast), readable at 315 ms (66%), settled 425 ms
+rn-08: messages drawn at 316 ms (66% contrast), readable at 316 ms (66%), settled 425 ms
+rn-09: messages drawn at 300 ms (66% contrast), readable at 300 ms (66%), settled 409 ms
+rn-10: messages drawn at 324 ms (73% contrast), readable at 324 ms (73%), settled 416 ms
+exact-01: messages drawn at 151 ms (124% contrast), readable at 151 ms (124%), settled 233 ms
+exact-02: messages drawn at 84 ms (26% contrast), readable at 109 ms (109%), settled 235 ms
+exact-03: messages drawn at 76 ms (28% contrast), readable at 100 ms (100%), settled 234 ms
+exact-04: messages drawn at 67 ms (29% contrast), readable at 100 ms (99%), settled 234 ms
+exact-05: messages drawn at 81 ms (26% contrast), readable at 106 ms (109%), settled 232 ms
+exact-06: messages drawn at 83 ms (26% contrast), readable at 108 ms (109%), settled 234 ms
+exact-07: messages drawn at 91 ms (93% contrast), readable at 91 ms (93%), settled 233 ms
+exact-08: messages drawn at 84 ms (26% contrast), readable at 108 ms (111%), settled 234 ms
+exact-09: messages drawn at 83 ms (26% contrast), readable at 108 ms (110%), settled 259 ms
+exact-10: messages drawn at 76 ms (28% contrast), readable at 92 ms (92%), settled 235 ms
+nitro-01: messages drawn at 225 ms (26% contrast), readable at 283 ms (53%), settled 426 ms
+nitro-02: messages drawn at 233 ms (26% contrast), readable at 292 ms (53%), settled 434 ms
+nitro-03: messages drawn at 225 ms (33% contrast), readable at 283 ms (53%), settled 426 ms
+nitro-04: messages drawn at 232 ms (26% contrast), readable at 290 ms (53%), settled 432 ms
+nitro-05: messages drawn at 215 ms (28% contrast), readable at 282 ms (53%), settled 425 ms
+nitro-06: messages drawn at 226 ms (33% contrast), readable at 283 ms (53%), settled 427 ms
+nitro-07: messages drawn at 225 ms (33% contrast), readable at 283 ms (53%), settled 427 ms
+nitro-08: messages drawn at 217 ms (28% contrast), readable at 283 ms (53%), settled 425 ms
+nitro-09: messages drawn at 217 ms (33% contrast), readable at 275 ms (53%), settled 418 ms
+nitro-10: messages drawn at 234 ms (26% contrast), readable at 291 ms (53%), settled 434 ms
+rn     drawn     median 312 ms  range 300-342  n=10  [342, 308, 309, 307, 301, 326, 315, 316, 300, 324]
+rn     readable  median 312 ms  range 300-342  n=10  [342, 308, 309, 307, 301, 326, 315, 316, 300, 324]
+exact  drawn     median 83 ms  range 67-151  n=10  [151, 84, 76, 67, 81, 83, 91, 84, 83, 76]
+exact  readable  median 107 ms  range 91-151  n=10  [151, 109, 100, 100, 106, 108, 91, 108, 108, 92]
+nitro  drawn     median 225 ms  range 215-234  n=10  [225, 233, 225, 232, 215, 226, 225, 217, 217, 234]
+nitro  readable  median 283 ms  range 275-292  n=10  [283, 292, 283, 290, 282, 283, 283, 283, 275, 291]

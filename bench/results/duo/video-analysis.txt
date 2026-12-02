@@ -1,0 +1,18 @@
+runs/duo/video-rn-1: 5 launches
+  visible  ms: [317, 267, 300, 183, 183]  median 267, sd 57
+  complete ms: [317, 334, 383, 217, 233]  median 317, sd 63
+runs/duo/video-rn-2: 5 launches
+  visible  ms: [225, 175, 167, 183, 167]  median 175, sd 22
+  complete ms: [284, 225, 217, 250, 250]  median 250, sd 23
+runs/duo/video-exact-1: 5 launches
+  visible  ms: [233, 242, 217, 242, 233]  median 233, sd 9
+  complete ms: [367, 367, 350, 383, 367]  median 367, sd 10
+runs/duo/video-exact-2: 5 launches
+  visible  ms: [134, 242, 242, 267, 250]  median 242, sd 47
+  complete ms: [317, 334, 334, 400, 367]  median 334, sd 30
+runs/duo/video-nitro-1: 5 launches
+  visible  ms: [217, 167, 200, 183, 200]  median 200, sd 17
+  complete ms: [283, 283, 283, 283, 284]  median 283, sd 0
+runs/duo/video-nitro-2: 5 launches
+  visible  ms: [209, 151, 201, 183, 175]  median 183, sd 20
+  complete ms: [267, 251, 317, 283, 283]  median 283, sd 22

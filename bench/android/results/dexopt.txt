@@ -1,0 +1,14 @@
+  [com.example.chat]
+    path: /data/app/~~dUqpS6WpH8FxsYuNxw4IdA==/com.example.chat-ZBXHPCRP8itOWdBBEBxdTQ==/base.apk
+      arm64: [status=speed-profile] [reason=install-dm] [primary-abi]
+        [location is /data/app/~~dUqpS6WpH8FxsYuNxw4IdA==/com.example.chat-ZBXHPCRP8itOWdBBEBxdTQ==/oat/arm64/base.odex]
+--
+  [com.magrinj.rn]
+    path: /data/app/~~uTczNj-mi9orZ3ujU7XW9g==/com.magrinj.rn-6xLQ4Ae8ZSSoqD3Ec4vC7g==/base.apk
+      arm64: [status=speed-profile] [reason=install-dm] [primary-abi]
+        [location is /data/app/~~uTczNj-mi9orZ3ujU7XW9g==/com.magrinj.rn-6xLQ4Ae8ZSSoqD3Ec4vC7g==/oat/arm64/base.odex]
+--
+  [fr.magrin.chatbench]
+    path: /data/app/~~Ctm7k6OFwPjxLrsw2dwoRw==/fr.magrin.chatbench-Jg1Yeqny8PTNilGGzwHjzw==/base.apk
+      arm64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~Ctm7k6OFwPjxLrsw2dwoRw==/fr.magrin.chatbench-Jg1Yeqny8PTNilGGzwHjzw==/oat/arm64/base.odex]

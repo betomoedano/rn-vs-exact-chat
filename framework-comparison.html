@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat renderer comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a benchmark sheet, plain and exact
+   IDEA a printed lab sheet: one chart, ruled tables, the best in each row marked in blue
+   PICTURE time to messages on each phone: dot when drawn, ring when readable
+   COLOUR white, near-black ink, grey rules, one blue for winners; night #0e1013
+   TYPE Inter Tight 700 + Inter
+   LAYOUT finding across the top, both phones' charts side by side beneath, then full-width tables; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1013);--ink:light-dark(#111418,#e9ebee);--mute:light-dark(#5b6270,#9ba2ad);--rule:light-dark(#e3e5e9,#272b32);--soft:light-dark(#f6f7f9,#15181d);--acc:light-dark(#1747d1,#8eaaff);--accbg:light-dark(#e9efff,#18244a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.band+.band{border-top:1px solid var(--rule)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,3.8vw,44px);font-weight:700;max-width:30ch}
+h2{font-size:clamp(23px,2.6vw,30px);font-weight:700;max-width:34ch;margin-bottom:12px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--acc)}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.lede{font-size:17px;margin-top:16px}
+.credit{color:var(--mute);font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-size:15px}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 48px;margin-top:30px}
+.ph h3{margin-bottom:2px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:12px}
+.lr{display:grid;grid-template-columns:7.2rem minmax(0,1fr) 6.8rem;align-items:center;gap:12px;height:44px}
+.ln{font-size:15px}
+.lv{font-size:15px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.tr{position:relative;height:100%;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:calc(100% * 100 / 350) 100%}
+.tr i{position:absolute;top:50%}
+.seg{height:2px;background:var(--mute);transform:translateY(-50%)}
+.dot,.ring{width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%)}
+.dot{background:var(--mute)}
+.ring{border:2px solid var(--mute);background:var(--bg)}
+.win .ln,.win .lv{color:var(--acc);font-weight:600}
+.win .dot{background:var(--acc)}
+.win .ring{border-color:var(--acc)}
+.win .seg{background:var(--acc)}
+.axis{display:grid;grid-template-columns:7.2rem minmax(0,1fr) 6.8rem;gap:12px;font-size:13px;color:var(--mute)}
+.axis div{position:relative;height:18px}
+.axis div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.key .d{background:var(--mute)}
+.key .r{border:2px solid var(--mute)}
+.key .w{background:var(--acc)}
+.scroll{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{font-weight:600;border-bottom:1px solid var(--ink);white-space:nowrap}
+tbody th{font-weight:400}
+td{font-variant-numeric:tabular-nums}
+td.best{background:var(--accbg);color:var(--acc);font-weight:600}
+td.dim{color:var(--mute)}
+tr.g th{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:16px;padding-top:22px;border-bottom:1px solid var(--ink)}
+tr.g span{font-family:Inter,sans-serif;font-weight:400;font-size:14px;color:var(--mute);margin-left:10px}
+tr.g span.same{color:var(--acc)}
+.who{color:var(--mute)}
+@media(min-width:601px){.who{white-space:nowrap}}
+caption{caption-side:bottom;text-align:left;color:var(--mute);font-size:14px;padding-top:10px}
+.dev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 36px;margin:14px 0 0;font-size:14px}
+.dev div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.dev b{font-weight:600}
+.notes{font-size:14px;color:var(--mute);padding-left:1.4em;margin:16px 0 0;max-width:90ch}
+.notes li{margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+.how{padding-left:1.2em;font-size:15px}
+.how li{margin-bottom:10px}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 6px;font-size:13px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer p{font-size:14px;color:var(--mute)}
+@media(max-width:600px){
+table{font-size:13px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack th,.stack td{border:0;padding:3px 0}
+.stack tr.g{border-bottom:1px solid var(--ink)}
+.stack td{display:flow-root;padding-inline-start:8.5em}
+.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-weight:400}
+.stack td.best{padding-inline-start:8.5em}
+.stack td:empty{display:none}
+.lr,.axis{grid-template-columns:6.4rem minmax(0,1fr) 6.2rem;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Timed to the first frame with messages, React Native is the slowest of the three on both phones</h1>
+<p class="lede">React Native's first frame comes early but holds no messages: a white window on the iPhone, an empty list on Android. Timed to the first frame that shows the messages, Nitro UI leads on Beto's iPhone Duo, Exact leads on his Pixel 8a, and React Native comes last on both. React Native passes Exact only on the iPhone, and only when it comes to reading them: Exact draws its messages 50 ms sooner, but iOS fades them in for another 88 ms.</p>
+<p class="credit">The apps, the iPhone method and the iPhone 17 Pro numbers are Jérémy Magrin's, from <a href="https://github.com/magrinj/rn-vs-exact-chat">magrinj/rn-vs-exact-chat</a>. The iPhone Duo and Pixel 8a numbers are Beto's own runs. Jérémy's numbers and Beto's never share a row.</p>
+<div class="charts" id="charts"></div>
+<div class="key"><span><i class="d"></i>messages drawn, at any contrast</span><span><i class="r"></i>readable, at half their final contrast</span><span><i class="w"></i>fastest to draw them</span><span>Median of 10 launches, from the first frame that leaves the Home screen</span></div>
+<nav class="nav" aria-label="Sections"><a href="#iphone">iPhone: Jérémy's run and Beto's</a><a href="#pixel">Pixel 8a</a><a href="#render">How each one renders</a><a href="#method">How Beto measured</a></nav>
+</div>
+</header>
+
+<section class="band" id="iphone">
+<div class="wrap">
+<h2>On the iPhones, the two runs agree on size, idle CPU and memory, and disagree on launch</h2>
+<p>Each measure has one row per run: Jérémy Magrin's on his iPhone 17 Pro, then Beto's on his iPhone Duo with Jérémy's own XCUITest target and scripts. The phones, iOS versions and days differ, so compare the winners, not the milliseconds. Blue marks the best in its row; first-frame rows have no winner, because a first frame can be blank.</p>
+<div class="dev">
+<div><b>Jérémy</b><span>iPhone 17 Pro, Release builds, plugged in, Do Not Disturb on. Nitro UI measured a month after the other two, same scripts. Figures and notes from his README.</span></div>
+<div><b>Beto</b><span>iPhone Duo (iPhone19,4), iOS 27.3 (24C5049d), captured at 1398 × 2034 px, plugged in over USB, Do Not Disturb on, 2 December 2026.</span></div>
+</div>
+<div class="scroll">
+<table class="stack" id="ios-t">
+<caption>Times are medians, range in brackets where there is one. Jérémy's rows: <a href="https://github.com/magrinj/rn-vs-exact-chat">github.com/magrinj/rn-vs-exact-chat</a>, README "Results". Beto's raw data: <code>bench/results/duo/</code>.</caption>
+<thead><tr><th scope="col">Measure, run</th><th scope="col">React Native</th><th scope="col">Exact</th><th scope="col">Nitro UI</th><th scope="col">Sample</th></tr></thead>
+<tbody id="ios"></tbody>
+</table>
+</div>
+<ol class="notes" type="a">
+<li>Beto's recordings: Jérémy's <code>screenrec</code> over USB (up to 60 frames a second, so ±17 ms) while <code>testLaunchForVideo</code> launched each app 5 times; 2 recordings per app, apps alternating. Drawn and readable come from <code>bench/messages_on_screen.py</code> (see How Beto measured). iOS cross-fades an app's first frame in from its launch screen. Exact and Nitro UI draw their messages in that frame, so they appear at 2–18% of their final contrast and brighten; React Native draws them in a later frame, after the fade, at 62–90%.</li>
+<li>Jérémy's <code>analyze_launch2.py</code>: "visible" when the text edges in the message area reach 50% of the settled screen's, "complete" at 90%, from the first frame of iOS's launch animation. On Beto's phone, a busy Home screen never dropped below the 25% level the script waits for, so it now starts at the darkest frame in the first 350 ms.</li>
+<li><code>XCTApplicationLaunchMetric</code> (Jérémy's <code>testLaunchFirstFrame</code>). The app is terminated and launched again each time, which Apple calls a warm launch. It stops at the app's first frame, whatever that frame shows. Jérémy marks Nitro UI best here.</li>
+<li>Jérémy: from the moment the finger leaves the icon, each app's first launch after a phone reboot, read from the screen recording. Beto did not reboot between launches.</li>
+<li>Instruments' Activity Monitor template, Jérémy's <code>idle.py</code>: no touch, a message arriving every second. CPU over wall time, one core = 100% (Beto: from 15 s to 64 s). Memory is the physical footprint in MB as Instruments reports it, at 10 s and at the end. In all 9 of Beto's runs a screenshot at 62 s shows the app still on screen.</li>
+<li>Jérémy's scroll runs: bursts of flings synthesized by XCTest, about 8 a second at 8,000 pt/s, capped at 800 (about 97 s). "Gap": a frame, taken while the list moves, whose message area holds almost no bubble. His React Native hand-scroll time is read from a ×4 video, ±0.3 s.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="pixel">
+<div class="wrap">
+<h2>On the Pixel 8a, Exact shows its messages first, in 83 ms, with the smallest install and the least memory</h2>
+<p>Beto's own run of all three release builds, taking turns. Android has no iPhone counterpart here, so this table stands alone: read it against itself, not against the iPhone rows.</p>
+<div class="dev">
+<div><b>Phone</b><span>Google Pixel 8a ("akita"), Tensor G3, physical device</span></div>
+<div><b>System</b><span>Android 16 (API 36), build CP1A.260505.005</span></div>
+<div><b>Screen</b><span>1080 × 2400 px, 420 dpi, up to 120 Hz</span></div>
+<div><b>Conditions</b><span>Charging over USB at 52–53%, 32.6 °C at the start, thermal status "none" before and after, Do Not Disturb on, 2 December 2026</span></div>
+</div>
+<div class="scroll">
+<table class="stack">
+<caption>Medians, range in brackets. Raw data: <code>bench/android/results/</code>. No number on this page comes from an emulator.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">React Native</th><th scope="col">Exact</th><th scope="col">Nitro UI</th><th scope="col">Sample</th></tr></thead>
+<tbody id="droid"></tbody>
+</table>
+</div>
+<ol class="notes" type="a">
+<li>Settings › Apps › the app › Storage &amp; cache, "App size", read once after a fresh install and before any launch. It counts the APK and any code ART compiled from a baseline profile; 1 MB = 1,000,000 bytes. React Native and Nitro UI were installed with their baseline profiles (ART: <code>speed-profile</code>); Exact's build has none (ART: <code>verify</code>), since its app is Rust compiled to native code. R8 shrinking is on for React Native and Exact, off in Nitro UI's template.</li>
+<li><code>TotalTime</code> from <code>am start -W</code>: from the launch intent to the app's first frame. <code>LaunchState: COLD</code>, a new process, on all 30 runs. Nothing was recording.</li>
+<li>Ten more cold starts per app, filmed on the phone with <code>adb shell screenrecord</code> at 1080 × 2400 and 30 Mbit/s (up to 120 frames a second, ±8 ms). The clock starts at the first frame that differs from the Home screen. <code>TotalTime</code> on these runs: 130, 101 and 134 ms. Nitro UI keeps the system splash up until its rows are laid out; the splash then exits by revealing the app from the top down, so Nitro UI's first rows show about 60 ms before the screen is readable.</li>
+<li>In 8 of Exact's 10 filmed launches, its messages vanish for one or two frames (8–17 ms) right after they first show, during the launch animation, then return at full contrast.</li>
+<li><code>dumpsys meminfo</code> 60 s after a cold start, no input, a message arriving every second; 3 runs per app, apps taking turns. PSS splits shared pages between the processes that use them; RSS counts them in full. Graphics is the window buffers plus GPU memory. MiB = 1,048,576 bytes.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="render">
+<div class="wrap">
+<h2>React Native and Nitro UI both run React; only Exact compiles the screen ahead of time</h2>
+<p>From each framework's own docs and source, at the versions in this checkout: React Native on Expo SDK 58 (React Native 0.88.1), Exact at expo/exact <code>57c86055</code>, Nitro UI 0.2.1. All three apps ship Hermes, for different jobs.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th scope="col"></th><th scope="col">React Native</th><th scope="col">Exact</th><th scope="col">Nitro UI</th></tr></thead>
+<tbody id="arch"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="method">
+<div class="wrap">
+<h2>How Beto measured</h2>
+<div class="two">
+<div>
+<h3>Builds</h3>
+<ol class="how" id="how-build"></ol>
+</div>
+<div>
+<h3>Measurements</h3>
+<ol class="how" id="how-measure"></ol>
+</div>
+</div>
+<h3 style="margin-top:20px">Read before comparing</h3>
+<ul class="how" id="caveats"></ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>The apps, the iPhone method and the iPhone 17 Pro results are Jérémy Magrin's: <a href="https://github.com/magrinj/rn-vs-exact-chat">github.com/magrinj/rn-vs-exact-chat</a>. Beto's scripts and raw data are in the same checkout: <code>bench/android/</code> for the Pixel 8a, <code>bench/duo.sh</code> and <code>bench/results/duo/</code> for the iPhone Duo, <code>bench/messages_on_screen.py</code> for the launch times above. A 4 s clip of every recorded launch, and each app's middle launch side by side, are in <code>footage/</code>, listed in its README.</p>
+</div>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const APPS = ['React Native', 'Exact', 'Nitro UI'];
+
+// Launch chart: Beto's runs, messages_on_screen.py. [app, drawn ms, readable ms]
+const launch = [
+  {phone: 'iPhone Duo', sub: 'iOS 27.3, 10 recorded launches per app', rows: [[200, 200], [150, 238], [112, 171]]},
+  {phone: 'Pixel 8a', sub: 'Android 16, 10 filmed cold starts per app', rows: [[312, 312], [83, 107], [225, 283]]},
+];
+const MAX = 350, pc = v => (v / MAX * 100).toFixed(2);
+document.getElementById('charts').innerHTML = launch.map(ph => {
+  const best = Math.min(...ph.rows.map(r => r[0]));
+  return `<div class="ph"><h3>${ph.phone}</h3><div class="sub">${ph.sub}</div>${ph.rows.map(([d, r], i) =>
+    `<div class="lr${d === best ? ' win' : ''}"><span class="ln">${APPS[i]}</span><div class="tr" role="img" aria-label="${APPS[i]}: drawn ${d} ms, readable ${r} ms">${r > d ? `<i class="seg" style="left:${pc(d)}%;width:${pc(r - d)}%"></i><i class="ring" style="left:${pc(r)}%"></i>` : `<i class="ring" style="left:${pc(r)}%"></i>`}<i class="dot" style="left:${pc(d)}%"></i></div><span class="lv">${r > d ? `${d} → ${r} ms` : `${d} ms`}</span></div>`
+  ).join('')}<div class="axis"><span></span><div>${[0, 100, 200, 300].map(t => `<span style="left:${pc(t)}%">${t}${t === 300 ? ' ms' : ''}</span>`).join('')}</div><span></span></div></div>`;
+}).join('');
+
+// A row: [label, [cells], [values for picking the best] or null, 'min' | 'max' | null, sample]
+const best = (v, dir) => { if (!v || !dir) return []; const b = dir === 'min' ? Math.min(...v) : Math.max(...v); return v.map((x, i) => x === b ? i : -1).filter(i => i >= 0); };
+const heads = ['', ...APPS, 'Sample'];
+const row = ([label, cells, v, dir, sample], cls = '') => {
+  const w = best(v, dir);
+  return `<tr><th scope="row" class="${cls}">${label}</th>${cells.map((c, i) => `<td data-l="${heads[i + 1]}"${w.includes(i) ? ' class="best"' : (dir === null && v ? ' class="dim"' : '')}>${w.includes(i) ? '<span class="sr">best: </span>' : ''}${esc(c)}</td>`).join('')}<td data-l="Sample">${esc(sample)}</td></tr>`;
+};
+
+// iPhone: one group per measure, one row per run. J = Jérémy, iPhone 17 Pro; B = Beto, iPhone Duo.
+const J = 'Jérémy, iPhone 17 Pro', B = 'Beto, iPhone Duo';
+const ios = [
+  ['Launch, messages drawnᵃ', [[B, ['200 ms (166–351)', '150 ms (118–191)', '112 ms (83–134)'], [200, 150, 112], 'min', '10 recorded launches per app']]],
+  ['Launch, messages readableᵃ', [[B, ['200 ms (166–351)', '238 ms (217–283)', '171 ms (151–217)'], [200, 238, 171], 'min', '10 recorded launches per app']]],
+  ['Launch, messages visible (50% of text edges)ᵇ', [[J, ['325 ms', '283 ms', '225 ms'], [325, 283, 225], 'min', '10 launches per app'], [B, ['183 ms (167–317)', '242 ms (134–267)', '192 ms (151–217)'], [183, 242, 192], 'min', '10 recorded launches per app']]],
+  ['Launch, screen complete (90% of text edges)ᵇ', [[J, ['338 ms', '392 ms', '321 ms'], [338, 392, 321], 'min', '10 launches per app'], [B, ['250 ms (217–383)', '367 ms (317–400)', '283 ms (251–317)'], [250, 367, 283], 'min', '10 recorded launches per app']]],
+  ['Launch, first frame, which can be blankᶜ', [[J, ['215 ms', '228 ms', '158 ms'], [215, 228, 158], null, '20 launches per app, std dev under 3%'], [B, ['115 ms (109–143)', '191 ms (184–213)', '138 ms (136–142)'], [115, 191, 138], null, '10 launches per app']]],
+  ['First thing in the launching window', [[J, ['white screen', 'messages already shown', 'messages already shown'], null, null, '—'], [B, ['white window, then the header over an empty list', 'black window, then messages fading in', 'black window, then messages fading in'], null, null, 'all 30 recorded launches']]],
+  ['Cold start after a reboot, messages visibleᵈ', [[J, ['250 ms', '150 ms', '110 ms'], [250, 150, 110], 'min', '1 launch per app']]],
+  ['Cold start after a reboot, screen completeᵈ', [[J, ['283 ms', '200 ms', '175 ms'], [283, 200, 175], 'min', '1 launch per app']]],
+  ['Installed size (.app)', [[J, ['54 MB', '37 MB', '25 MB'], [54, 37, 25], 'min', '—'], [B, ['54.1 MB', '38.6 MB', '26.2 MB'], [54.1, 38.6, 26.2], 'min', 'bytes in the signed bundle']]],
+  ['Idle CPU, a message a secondᵉ', [[J, ['2.8–3.0%', '2.9%', '1.4–1.5%'], [2.9, 2.9, 1.45], 'min', '60 s; 2, 1 and 2 runs'], [B, ['2.9–3.0%', '2.8%', '1.4–1.5%'], [2.95, 2.8, 1.45], 'min', '49 s; 3 runs per app']]],
+  ['Idle memory, physical footprintᵉ', [[J, ['53 → 62 MB, rising', '20 → 23 MB', '57 → 62 MB'], [62, 23, 62], 'min', '2, 1 and 2 runs'], [B, ['51 → 63 MB, rising (62–67 at 65 s)', '21 → 22 MB', '43 → 48 MB (48–49 at 65 s)'], [63, 22, 48], 'min', '3 runs per app']]],
+  ['Hand scroll to message 1ᶠ', [[J, ['44.0 s', '15.5 s', '7.9 s (9.3 s on a first run)'], [44, 15.5, 7.9], 'min', '1 run per app; Nitro UI 2']]],
+  ['Robot scroll to message 1ᶠ', [[J, ['reached 1 time of 3', 'reached 3 times of 3 (92–97 s)', 'reached 0 times of 3'], [1, 3, 0], 'max', '3 runs per app']]],
+  ['Frames with a gap in the list, robot scrollᶠ', [[J, ['0.4–0.9%', '0–0.1%', '0.4–0.5%'], [0.65, 0.05, 0.45], 'min', '2 to 3 runs']]],
+  ['Frames with a gap in the list, hand scrollᶠ', [[J, ['2.0%', '0.5%', '0.2–1.2%'], null, null, '1 run per app; Nitro UI 2; no best marked']]],
+];
+const verdict = rs => {
+  if (rs.length < 2) return `<span>${rs[0][0] === B ? 'Beto only' : 'Jérémy only'}</span>`;
+  if (!rs[0][3]) return '<span>no winner</span>';
+  const a = best(rs[0][2], rs[0][3]).join(), b = best(rs[1][2], rs[1][3]).join();
+  return a === b ? `<span class="same">same winner: ${APPS[+a[0]]}</span>` : `<span>different winners: ${APPS[+a[0]]} for Jérémy, ${APPS[+b[0]]} for Beto</span>`;
+};
+document.getElementById('ios').innerHTML = ios.map(([m, rs]) =>
+  `<tr class="g"><th colspan="5" scope="rowgroup">${esc(m)}${verdict(rs)}</th></tr>${rs.map(r => row(r, 'who')).join('')}`).join('');
+
+// Pixel 8a, Beto's run, 2 December 2026
+const droid = [
+  ['Cold start, messages drawnᶜ', ['312 ms (300–342)', '83 ms (67–151)', '225 ms (215–234)'], [312, 83, 225], 'min', '10 filmed cold starts per app'],
+  ['Cold start, messages readableᶜ', ['312 ms (300–342)', '107 ms (91–151)', '283 ms (275–292)'], [312, 107, 283], 'min', '10 filmed cold starts per app'],
+  ['Cold start, first frame, which can be blankᵇ', ['134 ms (115–144)', '109 ms (104–124)', '141 ms (135–144)'], [134, 109, 141], null, '10 cold starts per app'],
+  ['What the app shows first', ['the chat header over an empty list, then every message at once', 'messages, during the launch animationᵈ', 'messages, revealed top down as the splash exits'], null, null, 'all 30 filmed launches'],
+  ['Installed size, "App size"ᵃ', ['31.5 MB', '26.9 MB', '40.1 MB'], [31.5, 26.9, 40.1], 'min', '1 fresh install per app'],
+  ['Memory after 60 s idle, PSSᵉ', ['169.8 MiB (168.1–170.0)', '141.0 MiB (140.9–141.0)', '234.5 MiB (233.8–236.7)'], [169.8, 141, 234.5], 'min', '3 runs per app'],
+  ['… of which Graphics', ['77.1 MiB', '78.1 MiB', '134.0 MiB'], [77.1, 78.1, 134], 'min', '3 runs per app'],
+  ['… of which Native Heap, 10 s → 60 s', ['29.5 → 34.6 MiB', '10.4 → 11.3 MiB', '32.6 → 43.2 MiB'], [34.6, 11.3, 43.2], 'min', '3 runs per app'],
+  ['Memory after 60 s idle, RSSᵉ', ['316.0 MiB (314.3–316.1)', '284.8 MiB (284.8–284.9)', '377.3 MiB (376.5–379.9)'], [316, 284.8, 377.3], 'min', '3 runs per app'],
+];
+document.getElementById('droid').innerHTML = droid.map(r => row(r)).join('');
+
+const arch = [
+  ['In one line', 'React on its own thread, views on the main thread. Nothing app-specific shows until the JavaScript bundle has run.', 'No React and no JavaScript on the screen path: the first frame comes from a plan compiled at build time.', 'React without a bridge or a second thread: rendering, layout and views share the main thread.'],
+  ['React', 'Yes: React 19.3 through React Native\'s Fabric renderer', 'No ("No JSX or React tier")', 'Yes: React 19.3 with its own reconciler, compiled ahead of time to native code with Static Hermes'],
+  ['You write', 'TypeScript and JSX', 'Contract, a declarative view language, for the screen; TypeScript for data', 'TypeScript and JSX'],
+  ['Framework written in', 'C++ core (Fabric, Yoga, JSI) with Objective-C++ and Swift on iOS, Java and Kotlin on Android', 'Rust (compiler, runner, layout kernel) with a Swift host on Apple platforms and a Kotlin host on Android', 'C++ (Nitro Modules, layout) with Swift on iOS and Kotlin on Android'],
+  ['Hermes runs', 'React and all app code', 'only the TypeScript data module, after the first frame', 'React (as native code) and app code, as bytecode'],
+  ['Threads', 'JS thread: React, app code, commit and layout. Main thread: native views, Reanimated', 'On iOS, main thread: UIKit views, rows, text measure. Runtime thread: runner and layout. This app puts its TypeScript on a worker thread', 'One: JavaScript, React, layout and views all run on the main thread ("main Looper" on Android)'],
+  ['Layout engine', 'Yoga (flexbox)', 'Taffy, patched, with CSS rules', 'Lynx Starlight (the default; Yoga is optional)'],
+  ['Draws with', 'Native views: UIView, android.view.View', 'UIKit views on iOS. On Android, no Android views: Rust records draw commands and a Kotlin painter replays them onto Android\'s Canvas, one RenderNode per row', 'UIKit on iOS; ViewGroup, TextView and ScrollView on Android'],
+  ['First frame comes from', 'the first React commit, after the JavaScript bundle runs', 'data baked into the plan at build time; no app JavaScript runs first', 'the first React commit; on Android the splash stays until the list\'s first rows are laid out'],
+  ['List in this app', 'KeyboardAwareLegendList, a 200 to 600 row window', 'list virtualized=true, a 200 to 400 row window', 'Nitro UI List, a 200 to 900 row window, row heights known in advance'],
+  ['Android', 'Supported', 'Early: added 2026-10-07, minimum Android 12 (API 31)', 'Supported'],
+];
+const ah = ['', ...APPS];
+document.getElementById('arch').innerHTML = arch.map(([h, ...c]) => `<tr><th scope="row">${esc(h)}</th>${c.map((x, i) => `<td data-l="${ah[i + 1]}">${esc(x)}</td>`).join('')}</tr>`).join('');
+
+const li = a => a.map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join('');
+document.getElementById('how-build').innerHTML = li([
+  ['React Native, Android.', '<code>rn/android</code> as <code>expo prebuild</code> generated it, untouched (prebuild needed <code>"package": "com.magrinj.rn"</code> under <code>android</code> in <code>rn/app.json</code>, a working-tree change), then <code>./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a</code>. Expo\'s defaults: Hermes, the New Architecture, R8 on. Jérémy\'s two patches change JavaScript, so they apply on Android too.'],
+  ['Exact, Android.', '<code>bun exact.mjs android --release</code> with <code>EXACT_FEEDBACK=0</code> (no telemetry), at expo/exact <code>57c86055</code>: a Rust release build with link-time optimization, R8 on, signed with the debug key. It needed <code>"android": {}</code> under <code>host</code> in <code>exact-app/app.json</code>, a working-tree change made for this run.'],
+  ['Nitro UI, Android.', '<code>bun scripts/prepare-data.ts</code>, then <code>bun run nitro-ui android --build-only --release --abi arm64-v8a</code>. Its template turns R8 off. The build includes a Kotlin <code>TextMeasure</code> module that was already in this checkout\'s working tree, uncommitted (the committed version is a stub); it is not in Jérémy\'s benchmark.'],
+  ['Android install.', '<code>bench/android/run.sh</code> uninstalls all three, then installs React Native and Nitro UI with their baseline profiles (<code>adb install-multiple app-release.apk app-release.dm</code>, as Android Studio does) and Exact with <code>adb install</code>. ART\'s state is saved before and after the runs.'],
+  ['iPhone Duo.', 'The same sources, signed under Beto\'s team with the IDs <code>dev.cwb.chatbench.rn</code>, <code>.exact</code> and <code>.nitro</code>, since Jérémy\'s IDs belong to his team; the edits were reverted after the builds. React Native: <code>expo prebuild -p ios</code>, <code>pod install</code>, an <code>xcodebuild</code> Release build. Exact: <code>bun exact.mjs ios --release --device</code>. Nitro UI: the Release build from <code>scripts/device.sh</code>.'],
+]);
+document.getElementById('how-measure').innerHTML = li([
+  ['Messages drawn and readable, both phones.', '<code>bench/messages_on_screen.py</code> reads the launch recordings. For each launch it takes the settled screen, the first 200 ms after content appears in which the text edges change by under 1%, and looks in every frame for its message area: a map of where the text sits, matched whole or by its top or bottom half, at 60–100% of its size and anywhere in the frame (iOS zooms the window in from the icon), by a correlation that ignores brightness and contrast. <i>Drawn</i>: the first frame scoring 0.75 or more, so at least half of the messages are in it. <i>Readable</i>: the first such frame where they also have half the settled screen\'s contrast. Over all 60 launches, frames without messages scored 0.66 at most and the frames found 0.77 or more; each launch\'s frame before, drawn frame and readable frame were checked by eye.'],
+  ['Android, cold starts.', '<code>launch.py</code>: per app, <code>am force-stop</code>, Home, 3 s with nothing moving, then <code>am start -W</code>. Ten runs unrecorded, for <code>TotalTime</code>; ten more filmed at 1080 × 2400 and 30 Mbit/s, the recorder started 1.5 s before the launch. The three apps take turns and the order reverses every round, so Exact always runs second.'],
+  ['Android, installed size.', 'Settings › Apps › the app › Storage &amp; cache, read off the screen with <code>uiautomator dump</code> (<code>bench/android/storage.sh</code>), once per app after the fresh install.'],
+  ['Android, memory.', '<code>memory.py --runs 3</code>: a cold start, no input, then <code>dumpsys meminfo</code> every 10 s up to 60 s.'],
+  ['iPhone Duo.', '<code>DEVICE=&lt;udid&gt; bench/duo.sh all</code> runs Jérémy\'s XCUITest target and scripts against the three apps in turn: launch metric, recorded launches, idle traces.'],
+]);
+document.getElementById('caveats').innerHTML = li([
+  ['A first frame is not the finish line.', 'React Native\'s comes early because it is blank. That is why the first-frame rows mark no winner and the chart times the messages.'],
+  ['Jérémy\'s analyzer can read a launch one frame early.', 'It starts its list of frame times 60 ms before the launch but decodes from 50 ms before, and pairs them by position. When the recorder wrote a frame in those 10 ms, every time in that launch is one frame early (17–33 ms). That happened in 21 of the 30 iPhone Duo launches: 9 of React Native\'s, 6 of Exact\'s, 6 of Nitro UI\'s. It is left as is, since his iPhone 17 Pro numbers come from it; <code>messages_on_screen.py</code> reads each frame\'s own timestamp.'],
+  ['"Cold" means different things.', 'On Android a cold start is a new process; the app\'s files may still be in memory. iOS calls that a warm launch. Jérémy\'s cold-start rows follow a phone reboot, which neither of Beto\'s phones went through.'],
+  ['Nitro UI measures text at launch on both of Beto\'s phones.', 'Its build bakes every message height for a 402 pt wide screen; on any other width, <code>bakedFits()</code> in <code>nitro-ui/src/App.tsx</code> fails and it measures rows as they load. Neither the Pixel 8a nor the iPhone Duo is 402 pt wide.'],
+  ['Exact on Android is early.', 'Its Android support dates from 2026-10-07. This build has no baseline profile, and it blinks for a frame or two in most launches (Pixel note d).'],
+  ['Nitro UI on Android is a working-tree build', 'with the uncommitted Kotlin <code>TextMeasure</code> module, and without the list patch Nitro UI gets on iOS.'],
+  ['Two of the six Duo recordings were made twice.', 'React Native\'s and Exact\'s first recordings captured no frames: the USB capture was not ready. <code>duo.sh</code> now opens it with a throwaway 5 s recording first.'],
+  ['Emulators.', 'The Android scripts were first tried on an emulator; those numbers were thrown away. Any that were shown would carry the label <span class="tag">emulator, not comparable</span>.'],
+]);
+}
+</script>
+</body>
+</html>

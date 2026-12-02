@@ -1,0 +1,36 @@
+video-rn-1 L1: messages drawn at 351 ms (89% contrast), readable at 351 ms (89%), settled 451 ms
+video-rn-1 L2: messages drawn at 267 ms (62% contrast), readable at 267 ms (62%), settled 434 ms
+video-rn-1 L3: messages drawn at 300 ms (64% contrast), readable at 300 ms (64%), settled 484 ms
+video-rn-1 L4: messages drawn at 216 ms (90% contrast), readable at 216 ms (90%), settled 366 ms
+video-rn-1 L5: messages drawn at 183 ms (76% contrast), readable at 183 ms (76%), settled 417 ms
+video-rn-2 L1: messages drawn at 226 ms (81% contrast), readable at 226 ms (81%), settled 434 ms
+video-rn-2 L2: messages drawn at 175 ms (69% contrast), readable at 175 ms (69%), settled 450 ms
+video-rn-2 L3: messages drawn at 167 ms (76% contrast), readable at 167 ms (76%), settled 383 ms
+video-rn-2 L4: messages drawn at 182 ms (75% contrast), readable at 182 ms (75%), settled 401 ms
+video-rn-2 L5: messages drawn at 166 ms (68% contrast), readable at 166 ms (68%), settled 433 ms
+video-exact-1 L1: messages drawn at 191 ms (13% contrast), readable at 283 ms (60%), settled 466 ms
+video-exact-1 L2: messages drawn at 150 ms (2% contrast), readable at 241 ms (61%), settled 466 ms
+video-exact-1 L3: messages drawn at 134 ms (2% contrast), readable at 217 ms (59%), settled 434 ms
+video-exact-1 L4: messages drawn at 174 ms (12% contrast), readable at 224 ms (52%), settled 451 ms
+video-exact-1 L5: messages drawn at 166 ms (8% contrast), readable at 233 ms (56%), settled 466 ms
+video-exact-2 L1: messages drawn at 118 ms (2% contrast), readable at 234 ms (64%), settled 418 ms
+video-exact-2 L2: messages drawn at 134 ms (2% contrast), readable at 242 ms (73%), settled 467 ms
+video-exact-2 L3: messages drawn at 134 ms (2% contrast), readable at 243 ms (74%), settled 418 ms
+video-exact-2 L4: messages drawn at 183 ms (8% contrast), readable at 266 ms (69%), settled 466 ms
+video-exact-2 L5: messages drawn at 150 ms (3% contrast), readable at 233 ms (58%), settled 483 ms
+video-nitro-1 L1: messages drawn at 117 ms (8% contrast), readable at 217 ms (81%), settled 417 ms
+video-nitro-1 L2: messages drawn at 83 ms (8% contrast), readable at 166 ms (66%), settled 400 ms
+video-nitro-1 L3: messages drawn at 134 ms (16% contrast), readable at 184 ms (56%), settled 417 ms
+video-nitro-1 L4: messages drawn at 116 ms (14% contrast), readable at 166 ms (56%), settled 416 ms
+video-nitro-1 L5: messages drawn at 100 ms (7% contrast), readable at 167 ms (55%), settled 400 ms
+video-nitro-2 L1: messages drawn at 84 ms (8% contrast), readable at 209 ms (91%), settled 401 ms
+video-nitro-2 L2: messages drawn at 101 ms (14% contrast), readable at 151 ms (55%), settled 401 ms
+video-nitro-2 L3: messages drawn at 118 ms (8% contrast), readable at 184 ms (57%), settled 434 ms
+video-nitro-2 L4: messages drawn at 116 ms (18% contrast), readable at 166 ms (56%), settled 399 ms
+video-nitro-2 L5: messages drawn at 108 ms (11% contrast), readable at 175 ms (62%), settled 400 ms
+rn     drawn     median 200 ms  range 166-351  n=10  [351, 267, 300, 216, 183, 226, 175, 167, 182, 166]
+rn     readable  median 200 ms  range 166-351  n=10  [351, 267, 300, 216, 183, 226, 175, 167, 182, 166]
+exact  drawn     median 150 ms  range 118-191  n=10  [191, 150, 134, 174, 166, 118, 134, 134, 183, 150]
+exact  readable  median 238 ms  range 217-283  n=10  [283, 241, 217, 224, 233, 234, 242, 243, 266, 233]
+nitro  drawn     median 112 ms  range 83-134  n=10  [117, 83, 134, 116, 100, 84, 101, 118, 116, 108]
+nitro  readable  median 171 ms  range 151-217  n=10  [217, 166, 184, 166, 167, 209, 151, 184, 166, 175]

@@ -1,0 +1,1 @@
+['WhatsApp', '1', 'Clear storage', 'Clear cache', 'Space used', 'App size', '26.91 MB', 'User data', '0 byte', 'Cache', '0 byte', 'Total', '26.91 MB']

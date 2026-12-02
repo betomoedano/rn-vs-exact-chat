@@ -17,7 +17,8 @@ private let noQuiescence: Void = {
 // Nothing here knows how either app is built: it only touches the screen, as a person would.
 private let env = ProcessInfo.processInfo.environment
 private let which = env["BENCH_APP"] ?? "rn"
-private let bundle = ["exact": "fr.magrin.chatbench", "nitro": "fr.magrin.nitrochat"][which] ?? "com.magrinj.rn"
+// TEST_RUNNER_BENCH_BUNDLE overrides the app's bundle ID (apps signed under another team; added for the iPhone Duo run).
+private let bundle = env["BENCH_BUNDLE"] ?? (["exact": "fr.magrin.chatbench", "nitro": "fr.magrin.nitrochat"][which] ?? "com.magrinj.rn")
 private func num(_ k: String, _ d: Double) -> Double { env[k].flatMap(Double.init) ?? d }
 
 // A burst of flings sent to the device as ONE synthesized touch event (XCTest's own event record, the private

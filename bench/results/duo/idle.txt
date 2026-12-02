@@ -1,0 +1,9 @@
+runs/duo/idle-rn-1.trace Chat (48640): CPU 2.9 % (49 s), memory 51 MB @10s, 59 MB @35s, 63 MB @65s
+runs/duo/idle-rn-2.trace Chat (48698): CPU 3.0 % (49 s), memory 55 MB @10s, 56 MB @35s, 62 MB @65s
+runs/duo/idle-rn-3.trace Chat (48708): CPU 3.0 % (49 s), memory 51 MB @10s, 56 MB @35s, 67 MB @65s
+runs/duo/idle-exact-1.trace WhatsApp (48660): CPU 2.8 % (49 s), memory 21 MB @10s, 21 MB @35s, 22 MB @64s
+runs/duo/idle-exact-2.trace WhatsApp (48687): CPU 2.8 % (49 s), memory 21 MB @10s, 21 MB @35s, 22 MB @64s
+runs/duo/idle-exact-3.trace WhatsApp (48717): CPU 2.8 % (49 s), memory 21 MB @10s, 22 MB @35s, 22 MB @64s
+runs/duo/idle-nitro-1.trace Chat (48670): CPU 1.5 % (49 s), memory 43 MB @10s, 48 MB @35s, 48 MB @65s
+runs/duo/idle-nitro-2.trace Chat (48679): CPU 1.5 % (49 s), memory 42 MB @10s, 48 MB @35s, 48 MB @65s
+runs/duo/idle-nitro-3.trace Chat (48730): CPU 1.4 % (49 s), memory 43 MB @10s, 48 MB @35s, 49 MB @65s

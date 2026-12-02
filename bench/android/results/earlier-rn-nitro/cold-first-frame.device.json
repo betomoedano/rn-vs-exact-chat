@@ -1,0 +1,35 @@
+{
+ "before": {
+  "at": "2026-12-02 13:50:34",
+  "model": "Pixel 8a",
+  "device": "akita",
+  "soc": "Tensor G3",
+  "android": "16",
+  "sdk": "36",
+  "build": "CP1A.260505.005",
+  "emulator": false,
+  "battery_level": 30,
+  "battery_temp_c": 30.8,
+  "charging": true,
+  "thermal_status": 0,
+  "zen_mode": "2",
+  "uptime": "18:49:19 up 57 min,  0 users,  load average: 4.29, 2.01, 1.46"
+ },
+ "recording": null,
+ "after": {
+  "at": "2026-12-02 13:53:01",
+  "model": "Pixel 8a",
+  "device": "akita",
+  "soc": "Tensor G3",
+  "android": "16",
+  "sdk": "36",
+  "build": "CP1A.260505.005",
+  "emulator": false,
+  "battery_level": 31,
+  "battery_temp_c": 31.3,
+  "charging": true,
+  "thermal_status": 0,
+  "zen_mode": "2",
+  "uptime": "18:51:46 up 59 min,  0 users,  load average: 3.00, 2.26, 1.62"
+ }
+}

@@ -36,7 +36,7 @@ def launches():
 
 def frames(t, dur):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-ss", f"{max(t, 0):.3f}", "-i", base + ".mov", "-t", f"{dur:.3f}",
-                          "-vf", f"scale={W}:{H}", "-vsync", "passthrough", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                          "-vf", f"scale={W}:{H}", "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
                          capture_output=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32)
 
@@ -55,7 +55,9 @@ for t0 in launches():
     e = [float(np.abs(highpass(f)).mean()) for f in seq[:n]]
     ref = e[-1]
     # skip the home screen's own edges before the transition blurs it
-    k0 = next(i for i, (t, x) in enumerate(zip(times, e)) if t > t0 and x < 0.25 * ref)
+    k0 = next((i for i, (t, x) in enumerate(zip(times, e)) if t > t0 and x < 0.25 * ref), None)
+    if k0 is None:  # (added for the iPhone Duo) a busier home screen never fades below 25 %: start at its darkest frame within 350 ms
+        k0 = min((i for i in range(n) if t0 < times[i] <= t0 + 0.35), key=lambda i: e[i])
     vis = next((times[i] for i in range(k0, n) if e[i] >= 0.5 * ref), None)
     com = next((times[i] for i in range(k0, n) if e[i] >= 0.9 * ref), None)
     res.append((round((vis - t0) * 1000) if vis else None, round((com - t0) * 1000) if com else None))
