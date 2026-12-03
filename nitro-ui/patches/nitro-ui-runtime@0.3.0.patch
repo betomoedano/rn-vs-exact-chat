@@ -1,0 +1,22 @@
+diff --git a/android/src/main/java/com/margelo/nitroui/runtime/NitroActivity.kt b/android/src/main/java/com/margelo/nitroui/runtime/NitroActivity.kt
+index 33461cb97e2c1076bf875c0edaf46cd4c0bd42f5..9439c10b18acdfdd7cf7afd7832d41f4969d94b8 100644
+--- a/android/src/main/java/com/margelo/nitroui/runtime/NitroActivity.kt
++++ b/android/src/main/java/com/margelo/nitroui/runtime/NitroActivity.kt
+@@ -1,6 +1,7 @@
+ package com.margelo.nitroui.runtime
+ 
+ import android.content.ComponentCallbacks2
++import android.os.Build
+ import android.os.Bundle
+ import android.view.View
+ import androidx.activity.enableEdgeToEdge
+@@ -28,6 +29,9 @@ open class NitroActivity : AppCompatActivity() {
+     // After process death there is no runtime, so JS reconstructs the application.
+     super.onCreate(null)
+     enableEdgeToEdge()
++    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
++      splashScreen.setOnExitAnimationListener { splashView -> splashView.remove() }
++    }
+     for (initializer in activityInitializers) initializer.onCreate(this)
+     // Library loads are serialized, so this starts after the initializers have loaded theirs.
+     RuntimeLibrary.preload()

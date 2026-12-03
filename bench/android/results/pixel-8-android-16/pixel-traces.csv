@@ -1,0 +1,3 @@
+app,sample,intent_to_first_traversal_ms,traversal_to_first_outer_draw_ms,first_android_layout_ms,first_to_populated_outer_draw_ms,intent_to_populated_outer_draw_ms,intent_to_first_buffer_present_ms,intent_to_populated_buffer_present_ms,initial_rv_binds,rv_bind_total_ms,initial_static_layout_constructs,static_layout_construct_total_ms,graphics_pipeline_creates_first_350ms,graphics_pipeline_total_ms_first_350ms
+exact,1,93.869,4.644,0.068,28.963,127.476,126.386,176.336,,,,,17,0.88
+nitro,1,106.59,42.352,36.991,40.148,189.09,179.948,246.517,13,15.01,170,9.505,18,1.01
