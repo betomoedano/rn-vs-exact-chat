@@ -1,12 +1,3 @@
-diff --git a/node_modules/nitro-ui-renderer/.bun-tag-1c93b6bb7e3b550 b/.bun-tag-1c93b6bb7e3b550
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
-diff --git a/node_modules/nitro-ui-renderer/.bun-tag-404386ba333fb7ca b/.bun-tag-404386ba333fb7ca
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
-diff --git a/node_modules/nitro-ui-renderer/.bun-tag-a78f3fd346f404e3 b/.bun-tag-a78f3fd346f404e3
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
 diff --git a/Sources/NitroUIRenderer/Components/List/NativeListCollectionView.swift b/Sources/NitroUIRenderer/Components/List/NativeListCollectionView.swift
 index a48e0c60f771618bb1aa32484a32289e46fd1cab..e47425e5a76bc93855ba11538251730787552698 100644
 --- a/Sources/NitroUIRenderer/Components/List/NativeListCollectionView.swift
